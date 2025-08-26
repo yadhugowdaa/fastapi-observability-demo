@@ -1,0 +1,11 @@
+# configs/prometheus.yml
+
+global:
+  scrape_interval: 15s # How often to scrape targets
+
+scrape_configs:
+  - job_name: 'fastapi-app'
+    # This is the final fix. We tell Prometheus to find the app
+    # on the host machine's port, not by the container name.
+    static_configs:
+      - targets: ['host.docker.internal:8000']

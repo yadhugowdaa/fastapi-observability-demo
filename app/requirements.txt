@@ -1,0 +1,11 @@
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+prometheus-fastapi-instrumentator==6.1.0
+
+# OpenTelemetry for Tracing
+opentelemetry-api==1.24.0
+opentelemetry-sdk==1.24.0
+opentelemetry-exporter-otlp-proto-grpc==1.24.0
+
+# Library to send logs directly to Loki
+python-logging-loki==0.3.1
