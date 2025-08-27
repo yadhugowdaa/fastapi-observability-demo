@@ -4,7 +4,7 @@ auth_enabled: false
 
 server:
   http_listen_port: 3100
-  # This line is added to resolve the port conflict.
+
   grpc_listen_port: 9096
 
 ingester:

@@ -54,7 +54,7 @@ async def process_request(request: Request):
         logger.info(f"Received request {request_id}", extra={"tags": {"request_id": request_id}})
 
         # --- START: SIMULATED ERROR ---
-        # We will now cause an error on roughly 25% of requests.
+    
         if random.random() < 0.25:
             # Log the error before it happens
             logger.error(f"Simulating server error for request {request_id}", extra={"tags": {"request_id": request_id}})

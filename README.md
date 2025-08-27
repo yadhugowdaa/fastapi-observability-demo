@@ -7,9 +7,10 @@ The entire stack is containerized using Docker and can be run with a single comm
 ## Features
 
 - **Python Service**: A simple FastAPI application with a `/process` endpoint that simulates work.
-- **Metrics**: Instrumented with `prometheus-fastapi-instrumentator` to expose key metrics like request count and latency at the `/metrics` endpoint.
-- **Logs**: The Python application sends logs directly to Grafana Loki, bypassing the Docker logging driver for maximum reliability.
+- **Metrics**: Instrumented with `prometheus-fastapi-instrumentator` to expose key metrics like request count and latency.
+- **Logs**: The Python application sends logs directly to Grafana Loki for maximum reliability.
 - **Traces**: Instrumented with OpenTelemetry to send detailed distributed traces to Grafana Tempo.
+- **Automated Dashboard**: A pre-configured Grafana dashboard is automatically provisioned on startup, providing a single pane of glass for all observability data.
 - **Controlled Errors**: The service is configured to randomly fail ~25% of the time, demonstrating how failures are captured across the entire observability stack.
 
 ## Tech Stack
@@ -20,7 +21,7 @@ The entire stack is containerized using Docker and can be run with a single comm
   - **Prometheus**: For metrics collection and storage.
   - **Grafana Loki**: For log aggregation.
   - **Grafana Tempo**: For distributed tracing.
-  - **Grafana**: For visualization of all metrics, logs, and traces.
+  - **Grafana**: For visualization and automated dashboarding.
 
 ## Getting Started
 
@@ -60,17 +61,12 @@ A simple Python script is included to generate traffic to the `/process` endpoin
     python traffic_generator.py
     ```
 
-## Exploring in Grafana
+## Viewing the Dashboard
 
-Once traffic is being generated, you can explore the data in Grafana (`http://localhost:3000`).
+Once the stack is running and traffic is being generated, the pre-configured dashboard is available.
 
-- **Metrics (Prometheus)**: Go to **Explore -> Prometheus**.
-  - Request Rate: `rate(http_requests_total[1m])`
-  - Error Rate (500s): `rate(http_requests_total{status_code="500"}[1m])`
-  - Average Latency: `rate(http_requests_latency_seconds_sum[1m]) / rate(http_requests_latency_seconds_count[1m])`
+1.  Go to Grafana (`http://localhost:3000`).
+2.  On the left menu, navigate to **Dashboards**.
+3.  Click on the **FastAPI Service Dashboard**.
 
-- **Logs (Loki)**: Go to **Explore -> Loki**.
-  - Query: `{application="fastapi_app"}`
-
-- **Traces (Tempo)**: Go to **Explore -> Tempo**.
-  - Click "Search" to see recent traces. Failed traces will be marked in red.
+You will see a complete overview of the service's health, including request/error rates, latency, logs, and error logs, all in one place. For a detailed view of individual traces, you can use the **Explore -> Tempo** view.

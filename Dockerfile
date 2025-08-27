@@ -19,5 +19,5 @@ COPY ./app /app
 EXPOSE 8000
 
 # Command to run the application using uvicorn
-# Uvicorn is a high-performance ASGI server needed to run FastAPI.
+
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

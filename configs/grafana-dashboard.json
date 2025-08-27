@@ -1,0 +1,105 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Request Rate",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total{job=\"fastapi-app\", handler=\"/process\"}[1m]))",
+          "legendFormat": "Requests per second"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+    },
+    {
+      "id": 2,
+      "title": "Error Rate (5xx)",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total{job=\"fastapi-app\", handler=\"/process\", status=\"5xx\"}[1m]))",
+          "legendFormat": "Errors per second"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 }
+    },
+    {
+      "id": 3,
+      "title": "Average Latency",
+      "type": "timeseries",
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "unit": "s",
+      "targets": [
+        {
+          "expr": "sum(rate(http_request_duration_seconds_sum{job=\"fastapi-app\", handler=\"/process\"}[1m])) / sum(rate(http_request_duration_seconds_count{job=\"fastapi-app\", handler=\"/process\"}[1m]))",
+          "legendFormat": "Average Latency (s)"
+        }
+      ],
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 8 }
+    },
+    {
+      "id": 4,
+      "title": "All Application Logs",
+      "type": "logs",
+      "datasource": { "type": "loki", "uid": "Loki" },
+      "targets": [
+        {
+          "expr": "{application=\"fastapi_app\"}"
+        }
+      ],
+      "gridPos": { "h": 15, "w": 12, "x": 0, "y": 16 }
+    },
+    {
+      "id": 5,
+      "title": "Error Logs",
+      "type": "logs",
+      "datasource": { "type": "loki", "uid": "Loki" },
+      "targets": [
+        {
+          "expr": "{application=\"fastapi_app\", severity=\"error\"}"
+        }
+      ],
+      "gridPos": { "h": 15, "w": 12, "x": 12, "y": 16 }
+    }
+  ],
+  "schemaVersion": 37,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "FastAPI Service Dashboard",
+  "uid": "fastapi-dashboard",
+  "version": 6,
+  "weekStart": ""
+}

@@ -8,7 +8,6 @@ services:
       - "8000:8000"
     extra_hosts:
       - "host.docker.internal:host-gateway"
-    # The "logging:" section has been removed because the Python app now sends logs directly.
     networks:
       - monitoring
     depends_on:
@@ -58,7 +57,12 @@ services:
       - GF_SECURITY_ADMIN_USER=admin
       - GF_SECURITY_ADMIN_PASSWORD=admin
     volumes:
+      # Mount the data sources config as before
       - ./configs/grafana-datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml
+      # Mount the new dashboard provider config
+      - ./configs/grafana-dashboard-provider.yml:/etc/grafana/provisioning/dashboards/provider.yml
+      # Mount the actual dashboard JSON file
+      - ./configs/grafana-dashboard.json:/etc/grafana/provisioning/dashboards/dashboard.json
     networks:
       - monitoring
     depends_on:
